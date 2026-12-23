@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Happy New Year</title>
+<meta name="claude:search" content="Game platformer 2D side-scrolling bertema malam tahun baru. Pemain berlari, melompat, dan menginjak petasan di bawah langit kembang api. Di HP dimainkan dalam posisi landscape.">
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#0c1038;color:#fff4d6;font-family:Silkscreen,monospace;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:8px}
+canvas{width:min(100%,960px,150vh);aspect-ratio:480/272;image-rendering:pixelated;border:3px solid #ffc94a}
+nav{display:flex;justify-content:space-between;align-items:flex-end;width:min(100%,960px);user-select:none;touch-action:none}
+button{font:inherit;background:#2a2f73;color:inherit;border:2px solid #ffc94a;padding:14px 18px;touch-action:none}
+p{font-size:12px;text-align:center}
+button.bulat{width:72px;min-width:72px;height:72px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;vertical-align:bottom;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+button.bulat svg{width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+button.bulat:active{background:#ffc94a;color:#0c1038}
+.aksi{display:flex;flex-direction:column;align-items:center;gap:10px}
+button[data-k="fire"]{visibility:hidden}
+.polaroid{display:none;position:fixed;z-index:2;background:#fffaf0;pointer-events:none;box-shadow:0 3px 10px #0008}
+.polaroid img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+#rotate{display:none;position:fixed;inset:0;z-index:9;background:#0c1038;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;text-align:center}
+#rotate i{width:54px;height:96px;border:4px solid #ffc94a;border-radius:8px;animation:turn 2s ease-in-out infinite}
+@keyframes turn{40%,100%{transform:rotate(-90deg)}}
+@media (prefers-reduced-motion:reduce){#rotate i{animation:none;transform:rotate(-90deg)}}
+@media (pointer:coarse){
+ body{height:100dvh;min-height:0;overflow:hidden;padding:0;gap:0}
+ canvas{width:min(100vw,176.47dvh);border:0}
+ p{display:none}
+ nav{position:fixed;left:0;right:0;bottom:0;width:auto;padding:0 max(14px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));pointer-events:none;-webkit-user-select:none}
+ button{pointer-events:auto;min-width:68px;height:60px;padding:0 10px;border-radius:12px;background:#2a2f7399}
+}
+@media (pointer:coarse) and (orientation:portrait){#rotate{display:flex}}
+</style>
+</head>
+<body>
+<div id="rotate"><i></i><strong>Putar HP ke posisi landscape</strong><span>Game berhenti sementara sampai layar diputar.</span></div>
+<canvas id="c" width="480" height="272"></canvas>
+<nav>
+  <span><button class="bulat" data-k="left" aria-label="Kiri"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button> <button class="bulat" data-k="right" aria-label="Kanan"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></span>
+  <span class="aksi"><button data-k="fire">Tembak</button><button class="bulat" data-k="jump" aria-label="Lompat"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></button></span>
+</nav>
+<p>Panah / A D: jalan. Spasi / W: lompat. Shift: lari. F: tembak. Enter: mulai. M: suara.</p>
+<script src="foto.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
